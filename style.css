@@ -1,0 +1,360 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', Arial, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    color: #2c3e50;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.difficulty-selector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.difficulty-selector label {
+    font-weight: bold;
+    color: #34495e;
+}
+
+.difficulty-selector select {
+    padding: 8px 12px;
+    border: 2px solid #bdc3c7;
+    border-radius: 6px;
+    background: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: border-color 0.3s;
+}
+
+.difficulty-selector select:hover {
+    border-color: #3498db;
+}
+
+.game-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.game-controls button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    background: #3498db;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.game-controls button:hover {
+    background: #2980b9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.game-controls button:active {
+    transform: translateY(0);
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.game-info {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 600px;
+}
+
+.player-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.current-player {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.player-black {
+    color: #2c3e50;
+}
+
+.player-white {
+    color: #7f8c8d;
+}
+
+.captured-stones {
+    display: flex;
+    gap: 20px;
+}
+
+.captured {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: bold;
+}
+
+.game-board-container {
+    background: #d4a574;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    border: 3px solid #8b4513;
+}
+
+.game-board {
+    position: relative;
+    width: 480px;
+    height: 480px;
+    background: #deb887;
+    border: 2px solid #8b4513;
+}
+
+.board-lines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.board-line {
+    position: absolute;
+    background: #8b4513;
+}
+
+.board-line.horizontal {
+    width: 100%;
+    height: 1px;
+}
+
+.board-line.vertical {
+    height: 100%;
+    width: 1px;
+}
+
+.intersection {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+    transform: translate(-50%, -50%);
+}
+
+.intersection:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.intersection.star-point::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    background: #8b4513;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.stone {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    cursor: default;
+    z-index: 10;
+}
+
+.stone.black {
+    background: radial-gradient(circle at 30% 30%, #555, #000);
+    border: 1px solid #000;
+}
+
+.stone.white {
+    background: radial-gradient(circle at 30% 30%, #fff, #ddd);
+    border: 1px solid #999;
+}
+
+.stone.last-move {
+    box-shadow: 0 0 0 2px #e74c3c, 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.game-status {
+    background: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    text-align: center;
+    width: 100%;
+    max-width: 600px;
+}
+
+.message {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    
+    header h1 {
+        font-size: 2rem;
+    }
+    
+    .controls {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .game-controls {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .game-board-container {
+        padding: 15px;
+        overflow-x: auto;
+    }
+    
+    .game-board {
+        width: 380px;
+        height: 380px;
+    }
+    
+    .intersection {
+        width: 16px;
+        height: 16px;
+    }
+    
+    .stone {
+        width: 14px;
+        height: 14px;
+    }
+    
+    .player-info {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+    
+    .captured-stones {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .game-board {
+        width: 300px;
+        height: 300px;
+    }
+    
+    .intersection {
+        width: 12px;
+        height: 12px;
+    }
+    
+    .stone {
+        width: 10px;
+        height: 10px;
+    }
+    
+    .game-board-container {
+        padding: 10px;
+    }
+    
+    .game-controls button {
+        padding: 8px 16px;
+        font-size: 12px;
+    }
+}
+
+/* 动画效果 */
+@keyframes placeStone {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}
+
+.stone.placing {
+    animation: placeStone 0.3s ease-out;
+}
+
+@keyframes captureStone {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+    }
+}
+
+.stone.capturing {
+    animation: captureStone 0.3s ease-in;
+}
